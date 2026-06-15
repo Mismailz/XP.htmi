@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>Windows XP - نسخة 2026 المطورة</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+        /* خلفية ويندوز XP الشهيرة المحدثة */
+        .desktop {
+            width: 100%;
+            height: calc(100% - 40px);
+            background: url('https://unsplash.com') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            padding: 20px;
+        }
+        /* الأيقونات على سطح المكتب */
+        .icon {
+            width: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .icon img {
+            width: 45px;
+            height: 45px;
+            margin-bottom: 5px;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+        }
+        .icon span {
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        /* النوافذ الشغالة للبرامج */
+        .window {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 75%;
+            background: #f1efe7;
+            border: 3px solid #0054e3;
+            border-top-width: 30px;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 10;
+        }
+        /* شريط العنوان الأزرق الكلاسيكي */
+        .window-title {
+            position: absolute;
+            top: -26px;
+            right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .close-btn {
+            position: absolute;
+            top: -26px;
+            left: 5px;
+            background: #e74c3c;
+            color: white;
+            border: 1px solid #c0392b;
+            width: 22px;
+            height: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .window-body {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* شريط المهام الكلاسيكي في الأسفل */
+        .taskbar {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to bottom, #245ddb 0%, #0e34a5 100%);
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        /* زر ابدأ الشهير */
+        .start-button {
+            background: linear-gradient(to bottom, #388e3c 0%, #1b5e20 100%);
+            color: white;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 16px;
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-radius: 0 10px 10px 0;
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .clock {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            background: linear-gradient(to bottom, #0c8df4 0%, #044cb4 100%);
+            padding: 0 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            border-left: 1px solid #115e59;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- سطح المكتب -->
+    <div class="desktop">
+        
+        <!-- أيقونة المصحف الإلكتروني الخاص بك -->
+        <div class="icon" onclick="openWindow('quran-window')">
+            <img src="https://icons8.com" alt="المصحف">
+            <span>مصحفي</span>
+        </div>
+
+        <!-- نافذة تشغيل موقع المصحف داخل الويندوز -->
+        <div id="quran-window" class="window">
+            <div class="window-title">المصحف الإلكتروني - إصدار 2026</div>
+            <button class="close-btn" onclick="closeWindow('quran-window')">X</button>
+            <!-- هنا يتم تشغيل موقعك الحالي تلقائياً ومباشرة داخل الويندوز التخيلي -->
+            <iframe class="window-body" src="https://github.io"></iframe>
+        </div>
+
+    </div>
+
+    <!-- شريط المهام السفلي -->
+    <div class="taskbar">
+        <div class="start-button" onclick="alert('نظام Windows XP مطور ومحمي بالكامل لعام 2026!')">start</div>
+        <div class="clock" id="live-clock">00:00 م</div>
+    </div>
+
+<script>
+    // فتح البرامج والنوافذ
+    function openWindow(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+
+    // إغلاق البرامج والنوافذ
+    function closeWindow(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    // تحديث الساعة في شريط المهام تلقائياً
+    function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'م' : 'ص';
+        hours = hours % 12;
+        hours = hours ? hours : 12; 
+        document.getElementById('live-clock').textContent = hours + ':' + minutes + ' ' + ampm;
+    }
+    setInterval(updateClock, 1000);
+    window.onload = updateClock;
+</script>
+</body>
+</html>
